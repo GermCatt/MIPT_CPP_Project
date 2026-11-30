@@ -22,10 +22,6 @@ int main() {
 
   auto field = container.Create<BoardStage>();
 
-  // TODO: Зарегистрировать реализации IShotInput.
-  // TODO: Зарегистрировать реализацию IGameOutput.
-  // TODO: Зарегистрировать редактор расстановки.
-  // TODO: Создать и запустить Game.
 
 
 }

@@ -19,13 +19,6 @@ void RegisterComponents(Container& container) {
   container.Register<Board, Field>();
   container.Register<BoardStage, Board, Board>();
 
-  // TODO: Регистрация ручной расстановки
-
-  // TODO: Регистрация ввода ходов человека
-
-  // TODO: Регистрация алгоритма ходов нейросети
-
-  // TODO: Регистрация консольного вывода
 
   // Регистрация игры после реализации интерфейсов
 
