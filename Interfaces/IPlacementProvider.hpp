@@ -4,7 +4,8 @@
 
 #ifndef CPP_PROJECT_IPLACEMENTPROVIDER_HPP
 #define CPP_PROJECT_IPLACEMENTPROVIDER_HPP
-#include "Game/board.hpp"
+#include <memory>
+#include "common/Field.hpp"
 
 class IPlacementProvider {
 public:

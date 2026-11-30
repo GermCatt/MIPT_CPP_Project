@@ -3,9 +3,16 @@
 //
 
 #include "BoardStage.hpp"
+
+#include "common/errors.hpp"
+
 #include <memory>
 BoardStage::BoardStage(std::unique_ptr<Board> first, std::unique_ptr<Board> second)
-    : first_board_(std::move(first)), second_board_(std::move(second)) {}
+    : first_board_(std::move(first)), second_board_(std::move(second)) {
+    if (!first_board_ || !second_board_) {
+        throw InvalidArgumentError("BoardStage: передана пустая доска");
+    }
+}
 
 Board& BoardStage::GetBoard(PlayerId player) {
     if (player == PlayerId::first) {

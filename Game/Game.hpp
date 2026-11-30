@@ -13,19 +13,21 @@ class Game {
 private:
     std::unique_ptr<IGameField> field_;
     std::unique_ptr<IGameOutput> output_;
-    std::unique_ptr<IShotInput> input_;
+    std::unique_ptr<IShotInput> first_input_;
+    std::unique_ptr<IShotInput> second_input_;
 
     PlayerId TurnOrder = PlayerId::first;
 
     ShotResult PlayerMove();
     void ChangeTurn(ShotResult result);
-    bool IsGameOver() const;
+    IShotInput& GetCorrentInput();
 public:
     Game(std::unique_ptr<IGameField> field_,
     std::unique_ptr<IGameOutput> output_,
-    std::unique_ptr<IShotInput> input_);
+    std::unique_ptr<IShotInput> first_input_,
+    std::unique_ptr<IShotInput> second_input_);
 
-    void Run();
+    PlayerId Run();
 };
 
 

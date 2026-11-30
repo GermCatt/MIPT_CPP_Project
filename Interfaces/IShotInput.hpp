@@ -11,6 +11,6 @@
 class IShotInput {
 public:
     virtual ~IShotInput() = default;
-    virtual Position GetShot(PlayerId player_id, PlayerView View) = 0;
+    virtual Position GetShot(const PlayerView& View) = 0;
 };
 #endif //CPP_PROJECT_ISHOTINPUT_HPP
