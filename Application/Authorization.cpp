@@ -16,12 +16,16 @@ UserId Authorization::GenerateUserId() const {static thread_local std::mt19937 g
 }
 
 UserId Authorization::Login(const UserName& name, const std::string&) const {
-  return users_.GetUserByName(name).GetId();
+  try {
+    return users_.GetUserByName(name).GetId();
+  } catch (const ValueNotFoundError&) {
+    throw AuthenticationFailedError("Invalid credentials");
+  }
 }
 
 UserId Authorization::Register(const UserName& name, const std::string&) {
   if (users_.ContainsName(name)) {
-    throw InvalidArgumentError("Username already exists");
+    throw UserAlreadyExistsError("Username already exists");
   }
   UserId id = GenerateUserId();
   users_.AddUser(User(id, name));

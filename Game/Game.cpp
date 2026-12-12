@@ -21,9 +21,7 @@ Game::Game(
       second_input_(std::move(second_input))
 {
     if (!field_ || !output_ || !first_input_ || !second_input_) {
-        throw InvalidArgumentError(
-            "Game: передана пустая зависимость"
-        );
+        throw NullDependencyError("Game: передана пустая зависимость");
     }
 }
 

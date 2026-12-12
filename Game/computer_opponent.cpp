@@ -24,7 +24,7 @@ ComputerOpponent::ComputerOpponent(Difficulty difficulty, unsigned seed,
   if (Config::board_size != 10 || Config::single_deck != 4 ||
       Config::double_deck != 3 || Config::three_deck != 2 ||
       Config::four_deck != 1) {
-    throw std::invalid_argument(
+    throw 	InvalidArgumentError(
         "These models require the standard 10x10 fleet");
   }
   std::iota(order_.begin(), order_.end(), 0);
@@ -36,7 +36,7 @@ ComputerOpponent::ComputerOpponent(Difficulty difficulty, unsigned seed,
     if (network.GetLayer1().GetWeights().GetCols() !=
             NetworkInput::features_per_cell * BoardInput::cells ||
         network.GetOutputLayer().GetWeights().GetRows() != BoardInput::cells)
-      throw std::runtime_error("Easy weights do not match the board");
+      throw ModelLoadError("Easy weights do not match the board");
     choose_ = [network = std::move(network)](const Matrix& input,
                                              const ShotOrder& order) {
       const auto scores = network.ForwardLogits(input);
@@ -44,10 +44,10 @@ ComputerOpponent::ComputerOpponent(Difficulty difficulty, unsigned seed,
       for (int cell : order) {
         if (input(NetworkInput::features_per_cell * cell, 0) == 0) continue;
         if (!std::isfinite(scores(cell, 0)))
-          throw std::runtime_error("Non-finite easy network score");
+          throw InvalidValueError("Non-finite easy network score");
         if (best < 0 || scores(cell, 0) > scores(best, 0)) best = cell;
       }
-      if (best < 0) throw std::runtime_error("No remaining shot");
+      if (best < 0) throw InvalidValueError("No remaining shot");
       return best;
     };
     return;

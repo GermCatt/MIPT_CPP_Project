@@ -11,7 +11,7 @@ Created by Abelentsev German
 #include <iomanip>
 #include <limits>
 #include <span>
-#include <stdexcept>
+#include "common/errors.hpp"
 #include <utility>
 
 namespace {
@@ -43,12 +43,12 @@ void HardNetworkTrainer::Widen() {
 }
 void HardNetworkTrainer::EnableGrid() {
   if (!use_fleet_)
-    throw std::invalid_argument("Search grid needs a fleet-aware source");
+    throw InvalidArgumentError("Search grid needs a fleet-aware source");
   use_grid_ = true;
 }
 void HardNetworkTrainer::EnableRegions() {
   if (!use_fleet_)
-    throw std::invalid_argument("Region pooling needs a fleet-aware source");
+    throw InvalidArgumentError("Region pooling needs a fleet-aware source");
   use_regions_ = true;
 }
 
@@ -83,7 +83,7 @@ void HardNetworkTrainer::FitFleetCounts() {
     std::swap(equations[col], equations[pivot]);
     const double divisor = equations[col][col];
     if (std::abs(divisor) < 1e-9)
-      throw std::runtime_error("Degenerate fleet training set");
+      throw NeuroError("Degenerate fleet training set");
     for (int j = col; j < 9; ++j) equations[col][j] /= divisor;
     for (int i = 0; i < 5; ++i) {
       if (i == col) continue;
@@ -146,7 +146,7 @@ void HardNetworkTrainer::LearnListwise(const FeatureMap& f,
     target_sum += targets[i];
   }
   if (!(target_sum > 0) || !std::isfinite(maximum))
-    throw std::runtime_error("Invalid listwise training position");
+    throw NeuroError("Invalid listwise training position");
   double total = 0;
   for (int i = 0; i < cells; ++i) {
     if (costs[i] == 0) continue;
@@ -182,7 +182,7 @@ void HardNetworkTrainer::Save(const std::filesystem::path& path) const {
   std::ofstream out(path);
   Save(out);
   out.close();
-  if (!out) throw std::runtime_error("Cannot save local policy");
+  if (!out) throw NeuroError("Cannot save local policy");
 }
 void HardNetworkTrainer::Save(std::ostream& out) const {
   const int encoding = use_grid_ ? 5 : use_fleet_ ? 4 : use_packing_ ? 3 : 2;
@@ -207,5 +207,5 @@ void HardNetworkTrainer::Save(std::ostream& out) const {
   if (use_fleet_) {
     for (const auto& coefficients : fleet_head_) row(coefficients);
   }
-  if (!out) throw std::runtime_error("Cannot save local policy");
+  if (!out) throw NeuroError("Cannot save local policy");
 }

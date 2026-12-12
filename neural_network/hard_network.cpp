@@ -16,9 +16,8 @@ Modified by Abelentsev German
 #include <limits>
 #include <numeric>
 #include <span>
-#include <stdexcept>
 #include <string>
-
+#include "common/errors.hpp"
 #include "neural_network/local_wound.hpp"
 
 namespace {
@@ -330,7 +329,7 @@ float HardNetwork::Availability(const Features& f) const {
 }
 HardNetwork::FeatureMap HardNetwork::Encode(const Matrix& input) const {
   if (input.GetRows() != cells * 4 || input.GetCols() != 1)
-    throw std::invalid_argument("Expected four visible channels per cell");
+    throw IncorrectSizesError("Expected four visible channels per cell");
   std::array<int, stride * stride> board;
   board.fill(4);
   std::array<int, 4> totals{};
@@ -342,10 +341,10 @@ HardNetwork::FeatureMap HardNetwork::Encode(const Matrix& input) const {
           input(i * NetworkInput::features_per_cell + channel, 0);
       if (value == 0) continue;
       if (value != 1 || state >= 0)
-        throw std::invalid_argument("Invalid visible state");
+        throw InvalidValueError("Invalid visible state");
       state = channel;
     }
-    if (state < 0) throw std::invalid_argument("Invalid visible state");
+    if (state < 0) throw InvalidValueError("Invalid visible state");
     board[address(i % side, i / side)] = state;
     ++totals[state];
   }
@@ -524,35 +523,35 @@ int HardNetwork::ChooseEncoded(const Matrix& input, const FeatureMap& features,
                                const ShotOrder& order) const {
   if (input.GetRows() != cells * NetworkInput::features_per_cell ||
       input.GetCols() != 1)
-    throw std::invalid_argument("Invalid visible board dimensions");
+    throw IncorrectSizesError("Invalid visible board dimensions");
   std::array<bool, cells> seen{};
   float best = -std::numeric_limits<float>::infinity();
   int chosen = -1;
   for (int i : order) {
     if (i < 0 || i >= cells || seen[i])
-      throw std::invalid_argument("Invalid shot order");
+      throw InvalidArgumentError("Invalid shot order");
     seen[i] = true;
     if (input(i * 4, 0) == 0) continue;
     const float score = Score(features[i]);
     if (!std::isfinite(score))
-      throw std::runtime_error("Non-finite Hard score");
+      throw InvalidValueError("Non-finite Hard score");
     if (score > best) {
       best = score;
       chosen = i;
     }
   }
   if (chosen < 0)
-    throw std::runtime_error("No untried cell with a finite score");
+    throw InvalidValueError("No untried cell with a finite score");
   return chosen;
 }
 HardNetwork HardNetwork::Load(const std::filesystem::path& path) {
   std::ifstream in(path);
   if (!in)
-    throw std::runtime_error("Cannot open Hard weights: " + path.string());
+    throw ModelLoadError("Cannot open Hard weights: " + path.string());
   HardNetwork network = Load(in);
   std::string extra;
   if (in >> extra || !in.eof() || in.bad())
-    throw std::runtime_error("Invalid end of Hard weights file");
+    throw ModelLoadError("Invalid end of Hard weights file");
   return network;
 }
 HardNetwork HardNetwork::Load(std::istream& in) {
@@ -562,7 +561,7 @@ HardNetwork HardNetwork::Load(std::istream& in) {
        magic != "LOCAL_POLICY_V3" && magic != "LOCAL_POLICY_V4" &&
        magic != "LOCAL_POLICY_V5" && magic != "LOCAL_POLICY_V6" &&
        magic != "LOCAL_POLICY_V7"))
-    throw std::runtime_error("Invalid local policy header");
+    throw ModelLoadError("Invalid local policy header");
   HardNetwork result;
   int encoding = magic.back() - '0';
   if (encoding >= 6) {
@@ -572,13 +571,13 @@ HardNetwork HardNetwork::Load(std::istream& in) {
         encoding < minimum_encoding || encoding > 5 ||
         (result.active_hidden_ != hidden &&
          !(result.use_regions_ && result.active_hidden_ == default_hidden)))
-      throw std::runtime_error("Invalid local policy dimensions");
+      throw ModelLoadError("Invalid local policy dimensions");
   }
   auto row = [&](std::span<float> values) {
     std::generate(values.begin(), values.end(), [&] {
       float value;
       if (!(in >> value) || !std::isfinite(value))
-        throw std::runtime_error("Invalid local policy weight");
+        throw ModelLoadError("Invalid local policy weight");
       return value;
     });
   };

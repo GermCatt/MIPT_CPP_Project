@@ -23,7 +23,7 @@ Value FindValueIf(const IStorage<Key, Value>& storage,Predicate predicate) {
   const auto values = storage.GetAll();
   auto filtered = values | std::views::filter(std::ref(predicate));
   if (filtered.empty()) {
-    throw InvalidArgumentError("Value not found");
+    throw ValueNotFoundError("Value not found");
   }
   return *filtered.begin();
 }

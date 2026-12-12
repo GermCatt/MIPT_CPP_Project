@@ -9,8 +9,9 @@
 #include <memory>
 #include <string>
 #include <typeindex>
-#include <stdexcept>
+#include "common/errors.hpp"
 #include <utility>
+
 
 class Container {
 private:
@@ -45,11 +46,11 @@ public:
   template<typename T>
   void Register(const std::string& name, Fabric<T> fabric) {
     if (!fabric) {
-      throw std::invalid_argument("фабрика пуста");
+      throw ContainerRegistrationError("фабрика пуста");
     }
     FabricStorage<T>& storage = GetStorage<T>();
     if (storage.fabric.find(name) != storage.fabric.end()) {
-      throw std::invalid_argument("Фабрика уже зарегистрирована");
+      throw ContainerRegistrationError("Фабрика уже зарегистрирована");
     }
     storage.fabric.emplace(name, std::move(fabric));
   }
@@ -58,12 +59,12 @@ public:
   std::unique_ptr<T> Create(const std::string& name = "default") {
     auto iterator = fabrics_.find(typeid(T));
     if (iterator == fabrics_.end()) {
-      throw std::invalid_argument("Тип не зарегестрирован");
+      throw ContainerResolutionError("Тип не зарегестрирован");
     }
     auto& storage = static_cast<FabricStorage<T>&>(*iterator->second);
     auto fabric = storage.fabric.find(name);
     if (fabric == storage.fabric.end()) {
-      throw std::invalid_argument("Фабрика не зарегистрирована");
+      throw ContainerResolutionError("Фабрика не зарегистрирована");
     }
     return fabric->second(*this);
   }

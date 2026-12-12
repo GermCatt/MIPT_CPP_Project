@@ -10,7 +10,7 @@
 BoardStage::BoardStage(std::unique_ptr<Board> first, std::unique_ptr<Board> second)
     : first_board_(std::move(first)), second_board_(std::move(second)) {
     if (!first_board_ || !second_board_) {
-        throw InvalidArgumentError("BoardStage: передана пустая доска");
+        throw NullDependencyError("BoardStage: передана пустая доска");
     }
 }
 
@@ -54,7 +54,7 @@ ShotResult BoardStage::GetShotResult(PlayerId player, Position pos) {
             return ShotResult::kill;
 
         default:
-            throw std::logic_error("Неизвестный результат выстрела");
+            throw GameStateError("Неизвестный результат выстрела");
     }
 }
 
@@ -65,7 +65,7 @@ PlayerView BoardStage::GetPlayerView(PlayerId player_id) {
     auto field = own.ObserveField().lock();
 
     if (!field) {
-        throw std::logic_error("Поле игрока недоступно");
+        throw GameStateError("Поле игрока недоступно");
     }
 
     BoardSnapshot own_snapshot{*field};
