@@ -9,6 +9,7 @@
 #include "Interfaces/IGameField.hpp"
 #include "Interfaces/IGameOutput.hpp"
 #include "Interfaces/IShotInput.hpp"
+#include "common/GameResult.hpp"
 class Game {
 private:
     std::unique_ptr<IGameField> field_;

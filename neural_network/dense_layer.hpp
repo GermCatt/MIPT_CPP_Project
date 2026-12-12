@@ -5,7 +5,7 @@ Created by Abelentsev German
 
 #pragma once
 
-#include "instruments\matrix.hpp"
+#include "instruments/matrix.hpp"
 
 struct DenseGradients {
   Matrix d_weights;

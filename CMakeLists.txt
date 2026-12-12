@@ -36,14 +36,11 @@ else()
             Interfaces/IPlacementProvider.hpp
             Placement/RandomPlacementProvider.cpp
             Placement/RandomPlacementProvider.hpp
-            Profiles/PlayerProfile.hpp
-            common/PlayerKind.hpp
-            Profiles/PlayerProfile.cpp
-            Profiles/ProfileManager.cpp
-            Profiles/ProfileManager.hpp
-            Interfaces/IProfileInput.hpp
-            Profiles/ProfileRepository.hpp
-            Profiles/ProfileRepository.cpp
+            Application/Registration.cpp
+            Application/Registration.hpp
+            Containers/Container.hpp
+            common/GameRecord.hpp
+            common/GameResult.hpp
     )
 endif()
 

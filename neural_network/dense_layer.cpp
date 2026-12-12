@@ -6,7 +6,7 @@ Created by Abelentsev German
 #include "neural_network/dense_layer.hpp"
 
 #include "common/errors.hpp"
-#include "instruments\matrix.hpp"
+#include "instruments/matrix.hpp"
 
 DenseLayer::DenseLayer(const Matrix& weights, const Matrix& bias)
     : weights_(weights), bias_(bias) {
