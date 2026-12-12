@@ -5,7 +5,7 @@
 template <StorageKey Key, StorageValue Value>
 void MemoryStorage<Key, Value>::Insert(const Key& key, Value value) {
   if (!storage_.emplace(key, std::move(value)).second) {
-    throw InvalidArgumentError("Key already exists");
+    throw DuplicateKeyError("Key already exists");
   }
 }
 
@@ -14,7 +14,7 @@ template <StorageKey Key, StorageValue Value>
 Value MemoryStorage<Key, Value>::Get(const Key& key) const {
   auto it = storage_.find(key);
   if (it == storage_.end()) {
-    throw InvalidArgumentError("Key not found");
+    throw KeyNotFoundError("Key not found");
   }
   return it->second;
 }
@@ -28,7 +28,7 @@ template <StorageKey Key, StorageValue Value>
 void MemoryStorage<Key, Value>::Update(const Key& key, Value value) {
   auto it = storage_.find(key);
   if (it == storage_.end()) {
-    throw InvalidArgumentError("Key not found");
+    throw  KeyNotFoundError("Key not found");
   }
   it->second = std::move(value);
 }
@@ -36,7 +36,7 @@ void MemoryStorage<Key, Value>::Update(const Key& key, Value value) {
 template <StorageKey Key, StorageValue Value>
 void MemoryStorage<Key, Value>::Remove(const Key& key) {
   if (storage_.erase(key) == 0) {
-    throw InvalidArgumentError("Key not found");
+    throw KeyNotFoundError("Key not found");
   }
 }
 

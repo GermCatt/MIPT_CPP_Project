@@ -11,14 +11,14 @@ Created by Abelentsev German
 
 Matrix::Matrix(int rows, int cols) : rows_(rows), cols_(cols) {
   if (rows <= 0 || cols <= 0) {
-    throw InvalidArgumentError("Matrix dimensions must be positive");
+    throw InvalidMatrixSizeError("Matrix dimensions must be positive");
   }
 
   const auto r = static_cast<std::size_t>(rows);
   const auto c = static_cast<std::size_t>(cols);
 
   if (c > body_.max_size() / r) {
-    throw InvalidArgumentError("Matrix is too large");
+    throw InvalidMatrixSizeError("Matrix is too large");
   }
 
   body_.resize(r * c, 0.0);
@@ -27,11 +27,11 @@ Matrix::Matrix(int rows, int cols) : rows_(rows), cols_(cols) {
 Matrix::Matrix(const std::vector<std::vector<double>>& body)
     : rows_(0), cols_(0) {
   if (body.empty()) {
-    throw InvalidArgumentError("Matrix must contain at least one row");
+    throw InvalidMatrixSizeError("Matrix must contain at least one row");
   }
 
   if (body.front().empty()) {
-    throw InvalidArgumentError("Matrix must contain at least one column");
+    throw InvalidMatrixSizeError("Matrix must contain at least one column");
   }
 
   const auto r = body.size();
@@ -41,17 +41,17 @@ Matrix::Matrix(const std::vector<std::vector<double>>& body)
       static_cast<std::size_t>((std::numeric_limits<int>::max)());
 
   if (r > max_dimension || c > max_dimension) {
-    throw InvalidArgumentError("Matrix dimensions exceed int range");
+    throw InvalidMatrixSizeError("Matrix dimensions exceed int range");
   }
 
   for (const auto& row : body) {
     if (row.size() != c) {
-      throw InvalidArgumentError("Matrix rows must have equal length");
+      throw InvalidMatrixSizeError("Matrix rows must have equal length");
     }
   }
 
   if (c > body_.max_size() / r) {
-    throw InvalidArgumentError("Matrix is too large");
+    throw InvalidMatrixSizeError("Matrix is too large");
   }
 
   rows_ = static_cast<int>(r);

@@ -18,7 +18,12 @@ Created by Abelentsev German
 #include <string_view>
 #include <utility>
 #include <vector>
+#include <string>
+#include <sstream>
+#include <locale>
+#include <string>
 
+#include "common/errors.hpp"
 #include "neural_network/placement_generator.hpp"
 #include "neural_network/training/hard_network_trainer.hpp"
 #include "neural_network/training/layout_io.hpp"
@@ -375,11 +380,14 @@ Outcome RecordOutcome(const HardNetwork& player, const Field& field,
 }
 
 float Coefficient(std::string_view arg) {
+  std::istringstream input{std::string(arg)};
+  input.imbue(std::locale::classic());
   float value = 0;
-  const auto end = arg.data() + arg.size();
-  const auto parsed = std::from_chars(arg.data(), end, value);
-  if (parsed.ec != std::errc{} || parsed.ptr != end || !std::isfinite(value))
-    throw std::invalid_argument("Expected a finite utility coefficient");
+  if (!(input >> std::noskipws >> value) ||
+      !input.eof() ||
+      !std::isfinite(value)) {
+    throw InvalidArgumentError("Expected a finite utility coefficient");
+      }
   return value;
 }
 

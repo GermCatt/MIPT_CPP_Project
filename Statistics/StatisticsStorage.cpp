@@ -6,7 +6,7 @@
 StatisticsStorage::StatisticsStorage(std::unique_ptr<IStorage<UserId, Statistics>> storage)
     : storage_(std::move(storage)) {
   if (!storage_) {
-    throw InvalidArgumentError("Storage is null");
+    throw NullDependencyError("Storage is null");
   }
 }
 

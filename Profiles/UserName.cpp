@@ -7,16 +7,13 @@ UserName::UserName(std::string value)
     : value_(std::move(value)) {
   if (value_.size() < Config::min_username_length ||
       value_.size() > Config::max_username_length) {
-    throw InvalidArgumentError("Invalid username length");
+    throw InvalidUserNameError("Invalid username length");
       }
   for (char c : value_) {
-    if (!((c >= 'a' && c <= 'z') ||
-          (c >= 'A' && c <= 'Z') ||
-          (c >= '0' && c <= '9') ||
-          c == '_')) {
-      "Invalid username character: " +
-        std::to_string(static_cast<unsigned char>(c));
-          }
+    if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+          (c >= '0' && c <= '9') || c == '_')) {
+      throw InvalidUserNameError("Invalid username characters");
+    }
   }
 }
 const std::string& UserName::GetValue() const {

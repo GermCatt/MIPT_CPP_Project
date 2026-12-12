@@ -6,7 +6,7 @@
 UserRepository::UserRepository(std::unique_ptr<IStorage<UserId, User>> storage)
     : storage_(std::move(storage)) {
   if (!storage_) {
-    throw InvalidArgumentError("Storage is null");
+    throw NullDependencyError("Storage is null");
   }
 }
 

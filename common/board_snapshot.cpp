@@ -13,9 +13,7 @@ CellType BoardSnapshot::GetCell(Position position) const {
     if (position.x < 0 || position.y < 0 ||
         position.x >= Config::board_size ||
         position.y >= Config::board_size) {
-        throw InvalidArgumentError(
-            "Координаты клетки за пределами поля"
-        );
+        throw InvalidPositionError("Координаты клетки за пределами поля");
         }
     return cells_[position.y][position.x];
 }

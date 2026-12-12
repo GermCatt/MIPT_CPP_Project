@@ -1,6 +1,6 @@
 #include "GameSession.hpp"
 #include "Game/Game.hpp"
-#include "Game/BoardStage.hpp"
+#include "Interfaces/IGameField.hpp"
 #include "Interfaces/IGameOutput.hpp"
 #include "common/errors.hpp"
 
@@ -18,7 +18,7 @@ std::unique_ptr<IShotInput> GameSession::CreateInput(ControlType type) {
 }
 
 GameResult GameSession::Play(const Match& match) {
-  Game game(container_.Create<BoardStage>(),
+  Game game(container_.Create<IGameField>(),
       container_.Create<IGameOutput>(),
       CreateInput(match.GetFirst().GetControlType()),
       CreateInput(match.GetSecond().GetControlType())

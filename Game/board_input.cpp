@@ -37,6 +37,6 @@ BoardInput::BoardInput(const Board& board) {
 
 BoardInput::Cell BoardInput::GetCell(int x, int y) const {
   if (x < 0 || y < 0 || x >= Config::board_size || y >= Config::board_size)
-    throw InvalidArgumentError("Координаты клетки за пределами поля");
+    throw InvalidPositionError("Координаты клетки за пределами поля");
   return field_[y * Config::board_size + x];
 }

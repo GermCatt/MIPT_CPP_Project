@@ -18,7 +18,7 @@ Modified by Abelentsev German
 
 Board::Board(std::unique_ptr<Field> &&input) {
     if (!input) {
-        throw InvalidArgumentError("Указатель на поле пуст");
+        throw NullDependencyError("Указатель на поле пуст");
     }
     Validate::ValidatePlacement(*input);
     body_ = std::move(input);
@@ -26,10 +26,10 @@ Board::Board(std::unique_ptr<Field> &&input) {
 
 void Board::CheckCoordinates(int x, int y) const {
     if (!body_) {
-        throw InvalidArgumentError("Поле доски уже перемещено");
+        throw GameStateError("Поле доски уже перемещено");
     }
     if (x < 0 || y < 0 || x >= Config::board_size || y >= Config::board_size) {
-        throw InvalidArgumentError("Координаты клетки за пределами поля");
+        throw InvalidPositionError("Координаты клетки за пределами поля");
     }
 }
 
@@ -39,7 +39,7 @@ void Board::Shoot(int x, int y) {
     CellType &target = field[y][x];
     if (target == CellType::Miss || target == CellType::Hit ||
         target == CellType::Kill) {
-        throw InvalidArgumentError("По этой клетке уже стреляли");
+        throw AlreadyShotError("По этой клетке уже стреляли");
     }
     if (target == CellType::Empty) {
         target = CellType::Miss;

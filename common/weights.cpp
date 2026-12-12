@@ -25,10 +25,10 @@ void WriteLayer(std::ostream& out, const DenseLayer& layer) {
   out << w.GetRows() << ' ' << w.GetCols() << '\n';
   for (int r = 0; r < w.GetRows(); ++r) {
     for (int c = 0; c < w.GetCols(); ++c) {
-      if (!std::isfinite(w(r, c))) throw InvalidValueError("Non-finite weight");
+      if (!std::isfinite(w(r, c))) throw ModelLoadError("Non-finite weight");
       out << w(r, c) << ' ';
     }
-    if (!std::isfinite(b(r, 0))) throw InvalidValueError("Non-finite bias");
+    if (!std::isfinite(b(r, 0))) throw ModelLoadError("Non-finite bias");
     out << b(r, 0) << '\n';
   }
 }
@@ -36,22 +36,22 @@ void WriteLayer(std::ostream& out, const DenseLayer& layer) {
 DenseLayer ReadLayer(std::istream& in, std::uintmax_t file_size) {
   int rows, cols;
   if (!(in >> rows >> cols) || rows <= 0 || cols <= 0) {
-    throw InvalidValueError("Invalid layer dimensions");
+    throw ModelLoadError("Invalid layer dimensions");
   }
 
   if (static_cast<std::uintmax_t>(rows) >
       file_size / (std::uintmax_t(cols) + 1)) {
-    throw InvalidValueError("Layer dimensions exceed weights file size");
+    throw ModelLoadError("Layer dimensions exceed weights file size");
   }
   Matrix w(rows, cols), b(rows, 1);
   for (int r = 0; r < rows; ++r) {
     for (int c = 0; c < cols; ++c) {
       if (!(in >> w(r, c)) || !std::isfinite(w(r, c))) {
-        throw InvalidValueError("Missing or invalid weight");
+        throw ModelLoadError("Missing or invalid weight");
       }
     }
     if (!(in >> b(r, 0)) || !std::isfinite(b(r, 0))) {
-      throw InvalidValueError("Missing or invalid bias");
+      throw ModelLoadError("Missing or invalid bias");
     }
   }
   return DenseLayer(w, b);
@@ -63,7 +63,7 @@ void SaveWeights(const NeuralNetwork& network, const fs::path& path) {
   fs::path staging = path;
   staging += ".tmp-" + std::to_string(std::random_device{}());
   if (!fs::create_directory(staging))
-    throw CommonError("Temporary path is in use");
+    throw NeuroError("Temporary path is in use");
   const fs::path temporary = staging / "weights";
   try {
     std::ofstream out;
@@ -88,13 +88,13 @@ void SaveWeights(const NeuralNetwork& network, const fs::path& path) {
 
 NeuralNetwork LoadWeights(const fs::path& path) {
   std::ifstream in(path);
-  if (!in) throw CommonError("Cannot open weights file: " + path.string());
+  if (!in) throw ModelLoadError("Cannot open weights file: " + path.string());
   in.imbue(std::locale::classic());
   std::string signature;
   int version;
   if (!(in >> signature >> version) || signature != "NN_WEIGHTS" ||
       version != 1) {
-    throw InvalidValueError("Unknown weights file format");
+    throw ModelLoadError("Unknown weights file format");
   }
   const auto size = fs::file_size(path);
   const auto first = ReadLayer(in, size);
@@ -102,6 +102,6 @@ NeuralNetwork LoadWeights(const fs::path& path) {
   const auto output = ReadLayer(in, size);
   std::string extra;
   if (in >> extra || !in.eof() || in.bad())
-    throw InvalidValueError("Invalid end of weights file");
+    throw ModelLoadError("Invalid end of weights file");
   return NeuralNetwork(first, second, output);
 }
