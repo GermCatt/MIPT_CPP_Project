@@ -4,3 +4,4 @@ build
 .vscode
 /CMakeUserPresets.json
 /local_game/
+.idea/
