@@ -7,6 +7,8 @@
 #include "Algorithms/AlgorithmRegistry.hpp"
 #include "Game/Game.hpp"
 
+#include "Console/ConsoleTerminal.hpp"
+#include <iostream>
 #include <string_view>
 
 int main(int argc, char* argv[]) {
@@ -18,14 +20,20 @@ int main(int argc, char* argv[]) {
 
   // Direct game testing
   if (argc > 1 && std::string_view(argv[1]) == "--test-game") {
-    Game game(
-        container.Create<IGameField>(),
-        container.Create<IGameOutput>(),
-        container.Create<IShotInput>("human"),
-        container.Create<IShotInput>("hard")
-    );
-
-    game.Run();
+    try {
+      Game game(
+          container.Create<IGameField>(),
+          container.Create<IGameOutput>(),
+          container.Create<IShotInput>("human"),
+          container.Create<IShotInput>("hard")
+      );
+      game.Run();
+    } catch (const ConsoleTerminal::Cancelled&) {
+      return 0;
+    } catch (const std::exception& error) {
+      std::cerr << error.what() << '\n';
+      return 1;
+    }
     return 0;
   }
 

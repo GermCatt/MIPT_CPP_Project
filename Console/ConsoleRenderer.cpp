@@ -2,188 +2,138 @@
 
 #include <iomanip>
 #include <iostream>
-#include <string>
+#include <sstream>
 
 #include "ConsoleTerminal.hpp"
-#include "Game/board_input.hpp"
-#include "common/CellType.hpp"
+#include "ConsoleRadar.hpp"
 #include "common/Config.hpp"
 
 namespace {
-std::string Paint(const std::string& value, const char* color, bool use_color) {
-    if (!use_color) return value;
-    return std::string(color) + value + "\033[0m";
-}
+struct Cell {
+    const char* symbol;
+    const char* color;
+};
 
-std::string OwnCell(CellType cell) {
+constexpr Cell water{".", "\033[90m"};
+constexpr Cell miss{"o", "\033[37m"};
+constexpr Cell hit{"X", "\033[1;31m"};
+constexpr Cell sunk{"У", "\033[1;35m"};
+
+Cell OwnCell(CellType cell) {
     switch (cell) {
-        case CellType::Empty: return ".";
-        case CellType::Ship1: return "1";
-        case CellType::Ship2: return "2";
-        case CellType::Ship3: return "3";
-        case CellType::Ship4: return "4";
-        case CellType::Miss: return "o";
-        case CellType::Hit: return "X";
-        case CellType::Kill: return "K";
+        case CellType::Empty: return water;
+        case CellType::Ship1: return {"1", "\033[36m"};
+        case CellType::Ship2: return {"2", "\033[36m"};
+        case CellType::Ship3: return {"3", "\033[36m"};
+        case CellType::Ship4: return {"4", "\033[36m"};
+        case CellType::Miss: return miss;
+        case CellType::Hit: return hit;
+        case CellType::Kill: return sunk;
     }
-    return "?";
+    return water;
 }
 
-const char* OwnCellColor(CellType cell) {
+Cell RadarCell(BoardInput::Cell cell) {
     switch (cell) {
-        case CellType::Empty: return "\033[90m";
-        case CellType::Ship1:
-        case CellType::Ship2:
-        case CellType::Ship3:
-        case CellType::Ship4: return "\033[36m";
-        case CellType::Miss: return "\033[37m";
-        case CellType::Hit: return "\033[31;1m";
-        case CellType::Kill: return "\033[35;1m";
+        case BoardInput::Cell::Unknown: return water;
+        case BoardInput::Cell::Miss: return miss;
+        case BoardInput::Cell::Hit: return hit;
+        case BoardInput::Cell::Kill: return sunk;
     }
-    return "\033[37m";
+    return water;
 }
 
-std::string RadarCell(BoardInput::Cell cell) {
-    switch (cell) {
-        case BoardInput::Cell::Unknown: return ".";
-        case BoardInput::Cell::Miss: return "o";
-        case BoardInput::Cell::Hit: return "X";
-        case BoardInput::Cell::Kill: return "K";
-    }
-    return "?";
+void PrintCell(std::ostream& out, Cell cell, bool color, bool selected) {
+    if (color) out << (selected ? "\033[30;43;1m" : cell.color);
+    out << (selected ? '[' : ' ') << cell.symbol << (selected ? ']' : ' ');
+    if (color) out << "\033[0m";
 }
 
-const char* RadarCellColor(BoardInput::Cell cell) {
-    switch (cell) {
-        case BoardInput::Cell::Unknown: return "\033[90m";
-        case BoardInput::Cell::Miss: return "\033[37m";
-        case BoardInput::Cell::Hit: return "\033[31;1m";
-        case BoardInput::Cell::Kill: return "\033[35;1m";
-    }
-    return "\033[37m";
+void PrintColumns(std::ostream& out) {
+    out << "     ";
+    for (int x = 0; x < Config::board_size; ++x) out << ' ' << x << ' ';
 }
 
-void PrintCell(const std::string& value, const char* color,
-               bool use_color, bool selected) {
-    std::string cell = " " + value + " ";
-    if (selected) {
-        std::cout << Paint(cell, "\033[30;43;1m", use_color);
-    } else {
-        std::cout << Paint(cell, color, use_color);
-    }
-}
-
-void PrintBoardTitles(bool use_color) {
-    std::cout << Paint("             YOUR FIELD", "\033[1;36m", use_color)
-              << "                 "
-              << Paint("OPPONENT RADAR", "\033[1;36m", use_color)
-              << '\n';
-}
-
-void PrintColumnNumbers() {
-    std::cout << "     ";
-    for (int x = 0; x < Config::board_size; ++x) {
-        std::cout << ' ' << std::setw(1) << x << ' ';
-    }
-    std::cout << "          ";
-    for (int x = 0; x < Config::board_size; ++x) {
-        std::cout << ' ' << std::setw(1) << x << ' ';
-    }
-    std::cout << '\n';
+void PrintTitle(std::ostream& out, const char* title, bool color) {
+    if (color) out << "\033[2J\033[H\033[1;36m";
+    out << "  SEA BATTLE    /    " << title;
+    if (color) out << "\033[0m";
+    out << "\n\n";
 }
 
 bool IsPreviewCell(int x, int y, Position cursor, int length, bool horizontal) {
-    for (int i = 0; i < length; ++i) {
-        const int preview_x = cursor.x + (horizontal ? i : 0);
-        const int preview_y = cursor.y + (horizontal ? 0 : i);
-        if (x == preview_x && y == preview_y) return true;
-    }
-    return false;
+    if (horizontal) return y == cursor.y && x >= cursor.x && x < cursor.x + length;
+    return x == cursor.x && y >= cursor.y && y < cursor.y + length;
 }
 }
 
 void ConsoleRenderer::DrawGame(
-    const PlayerView& view,
-    const std::optional<Position>& cursor,
-    const std::string& status
+    const PlayerView& view, const std::optional<Position>& cursor,
+    const std::string& status, const BoardInput* incoming
 ) {
-    const bool use_color = ConsoleTerminal::EnableAnsi();
-    ConsoleTerminal::ClearScreen();
-
-    std::cout << Paint("=========================== SEA BATTLE ===========================",
-                       "\033[1;34m", use_color) << "\n\n";
-    PrintBoardTitles(use_color);
-    PrintColumnNumbers();
+    const bool color = ConsoleTerminal::EnableAnsi();
+    std::ostringstream out;
+    PrintTitle(out, "BATTLE", color);
+    out << "              YOUR FIELD                            OPPONENT RADAR\n";
+    PrintColumns(out);
+    out << "     ";
+    PrintColumns(out);
+    out << '\n';
 
     for (int y = 0; y < Config::board_size; ++y) {
-        std::cout << std::setw(2) << y << "  |";
+        out << std::setw(2) << y << "  |";
         for (int x = 0; x < Config::board_size; ++x) {
-            const CellType cell = view.GetOwn().GetCell({x, y});
-            PrintCell(OwnCell(cell), OwnCellColor(cell), use_color, false);
+            Cell cell = OwnCell(view.GetOwn().GetCell({x, y}));
+            // Во время хода бота его радар показывает новые отметки на нашем поле.
+            if (incoming && incoming->GetCell(x, y) != BoardInput::Cell::Unknown)
+                cell = RadarCell(incoming->GetCell(x, y));
+            PrintCell(out, cell, color, false);
         }
-
-        std::cout << "       " << std::setw(2) << y << "  |";
+        out << "     " << std::setw(2) << y << "  |";
         for (int x = 0; x < Config::board_size; ++x) {
-            const BoardInput::Cell cell = view.GetRadar().GetCell(x, y);
-            const bool selected = cursor.has_value() &&
-                                  cursor->x == x && cursor->y == y;
-            PrintCell(RadarCell(cell), RadarCellColor(cell), use_color, selected);
+            const bool selected = cursor && cursor->x == x && cursor->y == y;
+            PrintCell(out, RadarCell(ConsoleRadar::GetCell(view.GetRadar(), x, y)), color, selected);
         }
-        std::cout << '\n';
+        out << '\n';
     }
 
-    std::cout << "\nLegend: ship = 1-4, miss = o, hit = X, sunk = K, unknown = .\n";
-    std::cout << status << '\n' << std::flush;
+    out << "\n  1-4 ship    o miss    X hit    У sunk    . water / unknown\n\n";
+    std::cout << out.str() << status << '\n' << std::flush;
 }
 
 void ConsoleRenderer::DrawPlacement(
-    const Field& field,
-    Position cursor,
-    int ship_length,
-    bool horizontal,
-    bool preview_valid,
-    const std::string& status
+    const Field& field, Position cursor, int ship_length, ShipDirection direction,
+    bool preview_valid, const std::string& status
 ) {
-    const bool use_color = ConsoleTerminal::EnableAnsi();
-    ConsoleTerminal::ClearScreen();
-
-    std::cout << Paint("===================== SHIP PLACEMENT =====================",
-                       "\033[1;34m", use_color) << "\n\n";
-    std::cout << "     ";
-    for (int x = 0; x < Config::board_size; ++x) {
-        std::cout << ' ' << x << ' ';
-    }
-    std::cout << '\n';
-
+    const bool color = ConsoleTerminal::EnableAnsi();
+    std::ostringstream out;
+    PrintTitle(out, "SHIP PLACEMENT", color);
+    PrintColumns(out);
+    out << '\n';
+    const Position start = direction.Start(cursor, ship_length);
     for (int y = 0; y < Config::board_size; ++y) {
-        std::cout << std::setw(2) << y << "  |";
+        out << std::setw(2) << y << "  |";
         for (int x = 0; x < Config::board_size; ++x) {
-            const CellType cell = field[y][x];
-            std::string value = OwnCell(cell);
-            const bool preview = IsPreviewCell(x, y, cursor, ship_length, horizontal);
-            const bool selected = x == cursor.x && y == cursor.y;
-            const char* color = OwnCellColor(cell);
-
-            if (preview && cell == CellType::Empty) {
-                value = preview_valid ? "+" : "!";
-                color = preview_valid ? "\033[32;1m" : "\033[31;1m";
+            Cell cell = OwnCell(field[y][x]);
+            if (field[y][x] == CellType::Empty &&
+                IsPreviewCell(x, y, start, ship_length, direction.Horizontal())) {
+                cell = preview_valid ? Cell{"+", "\033[1;32m"} : Cell{"!", "\033[1;31m"};
             }
-            PrintCell(value, color, use_color, selected);
+            PrintCell(out, cell, color, x == cursor.x && y == cursor.y);
         }
-        std::cout << '\n';
+        out << '\n';
     }
 
-    std::cout << "\nShips: 1 - single, 2 - double, 3 - triple, 4 - four-deck\n";
-    std::cout << "Preview: " << (horizontal ? "horizontal" : "vertical")
-              << ", length " << ship_length
-              << (preview_valid ? " (can place)" : " (cannot place)") << '\n';
-    std::cout << status << '\n' << std::flush;
+    if (ship_length > 0) {
+        out << "\n  Length " << ship_length << "   " << direction.name
+            << (preview_valid ? "   + can place" : "   ! cannot place") << '\n';
+    } else {
+        out << "\n  All ships placed. Use X to remove a ship before moving it.\n";
+    }
+    std::cout << out.str() << status << '\n' << std::flush;
 }
 
 void ConsoleRenderer::DrawMessage(const std::string& message) {
-    const bool use_color = ConsoleTerminal::EnableAnsi();
-    ConsoleTerminal::ClearScreen();
-    std::cout << Paint("=========================== SEA BATTLE ===========================",
-                       "\033[1;34m", use_color) << "\n\n";
+    PrintTitle(std::cout, "RESULT", ConsoleTerminal::EnableAnsi());
     std::cout << message << '\n' << std::flush;
 }

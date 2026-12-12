@@ -7,16 +7,22 @@
 #include "Statistics/StatisticsStorage.hpp"
 #include "Game/NeuralNetworkInput.hpp"
 #include "Algorithms/AlgorithmRegistry.hpp"
-
-
-#include "Game/TestGameIO.hpp"
+#include "Interfaces/ShotInputDarhan.hpp"
+#include "Interfaces/OutputDarhan.hpp"
+#include "Placement/ConsolePlacementEditor.hpp"
 
 void RegisterComponents(Container& container) {
   container.Register<IPlacementProvider, RandomPlacementProvider>();
   container.RegisterFactory<Field>("default", [](Container& c) {
     return c.Create<IPlacementProvider>()->CreatePlacement();});
   container.Register<Board, Board, Field>();
-  container.Register<IGameField, BoardStage, Board, Board>();
+  container.Register<IPlacementProvider, ConsolePlacementEditor>("human");
+  container.RegisterFactory<IGameField>("default", [](Container& c) {
+    auto field = c.Create<IPlacementProvider>("human")->CreatePlacement();
+    auto human = std::make_unique<Board>(std::move(field));
+    auto bot = c.Create<Board>();
+    return std::make_unique<BoardStage>(std::move(human), std::move(bot));
+  });
   container.Register<IStorage<UserId, User>, MemoryStorage<UserId, User>>();
   container.Register<IStorage<UserId, Statistics>, MemoryStorage<UserId, Statistics> >();
   container.Register<IUserRepository, UserRepository, IStorage<UserId, User>>();
@@ -37,7 +43,11 @@ void RegisterAlgorithms(Container& container, AlgorithmRegistry& registry) {
   });
 
 
-  container.Register<IShotInput, SimpleConsoleInput>("human");
-
-  container.Register<IGameOutput, SimpleConsoleOutput>();
+  auto status = std::make_shared<ConsoleStatus>();
+  container.RegisterFactory<IShotInput>("human", [status](Container&) {
+    return std::make_unique<ConsoleInput>(status);
+  });
+  container.RegisterFactory<IGameOutput>("default", [status](Container&) {
+    return std::make_unique<ConsoleOutput>(status);
+  });
 }

@@ -72,9 +72,11 @@ else()
             Algorithms/AlgorithmRegistry.cpp
             Application/TerminalUI.hpp
             Application/TerminalUI.cpp
-            # Console/ConsoleRenderer.cpp
-            # Interfaces/ShotInputDarhan.cpp
-            # Interfaces/OutputDarhan.cpp
+            Console/ConsoleRenderer.cpp
+            Console/ConsoleTerminal.cpp
+            Interfaces/ShotInputDarhan.cpp
+            Interfaces/OutputDarhan.cpp
+            Placement/ConsolePlacementEditor.cpp
 
             PlacementTools/PlacementDraft.cpp
     )
@@ -131,6 +133,15 @@ add_executable(local_train EXCLUDE_FROM_ALL
     ${HARD_NETWORK} ${COMMON_SOURCES}
 )
 if(NOT TRAIN_NETWORK)
+    # Allow running the game from the executable directory as well.
+    add_custom_command(TARGET app POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:app>/models"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/models/easy.txt"
+            "${CMAKE_CURRENT_SOURCE_DIR}/models/hard.txt"
+            "$<TARGET_FILE_DIR:app>/models"
+        VERBATIM
+    )
     target_link_libraries(app PRIVATE
             ftxui::screen
             ftxui::dom

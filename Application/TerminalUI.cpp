@@ -1,5 +1,6 @@
 
 #include "TerminalUI.hpp"
+#include "Console/ConsoleTerminal.hpp"
 
 #include <cstddef>
 #include <exception>
@@ -98,6 +99,7 @@ std::string TerminalUI::ReadName(const std::string& title) const {
   };
 
  InputOption input_option;
+ input_option.multiline = false;
   input_option.on_enter = submit;
   auto input = Input(&name, "Username", input_option);
   auto confirm = Button("Continue", submit, ButtonOption::Animated());
@@ -262,6 +264,8 @@ void TerminalUI::Run() {
         case Action::Exit:
           return;
       }
+    } catch (const ConsoleTerminal::Cancelled&) {
+      continue;
     } catch (const std::exception& error) {
       ShowMessage("ERROR", {error.what()});
     }
