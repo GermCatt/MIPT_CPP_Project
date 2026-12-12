@@ -4,6 +4,8 @@
 #include "Storage/MemoryStorage.hpp"
 #include "Profiles/UserRepository.hpp"
 #include "Statistics/StatisticsStorage.hpp"
+#include "Game/NeuralNetworkInput.hpp"
+#include "Game/TestGameIO.hpp"
 
 void RegisterComponents(Container& container) {
   container.Register<RandomPlacementProvider>();
@@ -24,6 +26,23 @@ void RegisterComponents(Container& container) {
         return std::make_unique<StatisticsStorage>(
             std::make_unique<MemoryStorage<UserId, Statistics>>()
         );
+      }
+  );
+  container.Register<IShotInput>(
+      "human", [](Container&) {
+        return std::make_unique<SimpleConsoleInput>();
+      }
+  );
+  container.Register<IShotInput>(
+      "bot", [](Container&) {
+        return std::make_unique<NeuralNetworkInput>(
+            ComputerOpponent::Difficulty::Hard
+        );
+      }
+  );
+  container.Register<IGameOutput>(
+      "default", [](Container&) {
+        return std::make_unique<SimpleConsoleOutput>();
       }
   );
 }

@@ -56,15 +56,18 @@ else()
             Application/MatchmakingManager.cpp
             Application/GameSession.hpp
             Application/GameSession.cpp
-            Application/ConsoleUI.hpp
-            Application/ConsoleUI.cpp
             Profiles/UserName.cpp
             Profiles/User.cpp
             Profiles/UserRepository.cpp
             Statistics/Statistics.cpp
             Statistics/StatisticsStorage.cpp
             Application/Authorization.cpp
+            Game/NeuralNetworkInput.cpp
     )
+endif()
+
+if(NOT TRAIN_NETWORK AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Application/ConsoleUI.cpp")
+    list(APPEND APP_MAIN Application/ConsoleUI.cpp)
 endif()
 
 set(COMMON_SOURCES

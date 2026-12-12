@@ -11,14 +11,16 @@
 #include "Containers/Container.hpp"
 #include "common/GameResult.hpp"
 #include "Interfaces/IShotInput.hpp"
+#include "Interfaces/IStatisticsStorage.hpp"
 
 class GameSession final {
 private:
   Container& container_;
+  IStatisticsStorage& statistics_;
   std::unique_ptr<IShotInput> CreateInput(ControlType type);
+  void UpdatePlayerStatistics(const MatchPlayer& player, bool won);
 public:
-  explicit GameSession(Container& container);
-
+  GameSession(Container& container, IStatisticsStorage& statistics);
   GameResult Play(const Match& match);
 };
 

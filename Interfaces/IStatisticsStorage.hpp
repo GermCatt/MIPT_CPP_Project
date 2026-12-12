@@ -12,6 +12,7 @@ public:
   virtual Statistics GetStatistics(UserId id) const = 0;
   virtual void AddStatistics(UserId id, Statistics statistics) = 0;
   virtual void UpdateStatistics(UserId id, Statistics statistics) = 0;
+  virtual void RecordResult(UserId id, bool won) = 0;
   virtual ~IStatisticsStorage() = default;
 };
 

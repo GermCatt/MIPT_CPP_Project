@@ -6,7 +6,6 @@
 #define MIPT_CPP_PROJECT1_STATISTICSSTORAGE_HPP
 
 #include <memory>
-
 #include "Interfaces/IStatisticsStorage.hpp"
 #include "Storage/IStorage.hpp"
 
@@ -18,6 +17,7 @@ public:
   Statistics GetStatistics(UserId id) const override;
   void AddStatistics(UserId id, Statistics statistics) override;
   void UpdateStatistics(UserId id, Statistics statistics) override;
+  void RecordResult(UserId id, bool won) override;
 };
 
 #endif // MIPT_CPP_PROJECT1_STATISTICSSTORAGE_HPP
