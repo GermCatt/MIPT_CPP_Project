@@ -28,7 +28,7 @@ public:
     std::unique_ptr<IShotInput> first_input_,
     std::unique_ptr<IShotInput> second_input_);
 
-    PlayerId Run();
+    GameResult Run();
 };
 
 

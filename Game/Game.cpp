@@ -63,7 +63,7 @@ void Game::ChangeTurn(ShotResult result) {
 }
 
 
-PlayerId Game::Run() {
+GameResult Game::Run() {
     while (true) {
         ShotResult result = PlayerMove();
         if (field_->IsGameOver(TurnOrder)) {
@@ -72,5 +72,5 @@ PlayerId Game::Run() {
         ChangeTurn(result);
     };
     output_->FinalScreen(TurnOrder);
-    return TurnOrder;
+    return GameResult(TurnOrder, GameRecord{});
 }

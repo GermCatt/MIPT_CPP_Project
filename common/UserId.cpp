@@ -4,7 +4,7 @@
 
 #include "UserId.hpp"
 
-UserId::UserId(int id = 0) : id_(id) {}
+UserId::UserId(int id) : id_(id) {}
 
 int UserId::GetId() const {
   return id_;
@@ -12,6 +12,10 @@ int UserId::GetId() const {
 
 bool UserId::operator==(const UserId& other) const {
   return id_ == other.id_;
+}
+
+bool UserId::operator<(const UserId& other) const {
+  return id_ < other.id_;
 }
 
 bool UserId::IsGuest()  const {

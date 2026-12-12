@@ -22,6 +22,4 @@ public:
   GameResult Play(const Match& match);
 };
 
-#endif
-
 #endif // MIPT_CPP_PROJECT1_GAMESESSION_HPP

@@ -2,6 +2,7 @@
 // Created by Леонид Наумов on 12.12.2026.
 //
 #include "GameResult.hpp"
+#include <utility>
 
 GameResult::GameResult(PlayerId winner, GameRecord record)
     : winner_(winner),

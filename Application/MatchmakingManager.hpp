@@ -5,7 +5,7 @@
 #ifndef MIPT_CPP_PROJECT1_MATCHMACKINGMANAGER_HPP
 #define MIPT_CPP_PROJECT1_MATCHMACKINGMANAGER_HPP
 
-#include "MatchRequests.hpp"
+#include "MatchRequest.hpp"
 #include "Match.hpp"
 
 class MatchmakingManager final {

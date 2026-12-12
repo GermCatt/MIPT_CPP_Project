@@ -12,6 +12,7 @@ public:
   explicit UserId(int id = 0);
   int GetId() const;
   bool operator==(const UserId& other) const;
+  bool operator<(const UserId& other) const;
   bool IsGuest()  const;
 };
 

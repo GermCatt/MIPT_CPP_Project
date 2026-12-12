@@ -56,6 +56,13 @@ else()
             Application/MatchmakingManager.cpp
             Application/GameSession.hpp
             Application/GameSession.cpp
+            Application/ConsoleUI.hpp
+            Application/ConsoleUI.cpp
+            Profiles/UserName.cpp
+            Profiles/User.cpp
+            Profiles/UserRepository.cpp
+            Statistics/Statistics.cpp
+            Statistics/StatisticsStorage.cpp
     )
 endif()
 
