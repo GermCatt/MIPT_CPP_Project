@@ -82,18 +82,6 @@ else()
     )
 endif()
 
-if(NOT TRAIN_NETWORK)
-    include(FetchContent)
-
-    FetchContent_Declare(ftxui
-            GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
-            GIT_TAG v7.0.3
-            GIT_SHALLOW TRUE
-    )
-
-    FetchContent_MakeAvailable(ftxui)
-endif()
-
 
 
 set(COMMON_SOURCES
@@ -141,11 +129,6 @@ if(NOT TRAIN_NETWORK)
             "${CMAKE_CURRENT_SOURCE_DIR}/models/hard.txt"
             "$<TARGET_FILE_DIR:app>/models"
         VERBATIM
-    )
-    target_link_libraries(app PRIVATE
-            ftxui::screen
-            ftxui::dom
-            ftxui::component
     )
 endif()
 foreach(target IN ITEMS app local_train)

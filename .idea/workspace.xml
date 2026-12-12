@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="BackendCodeEditorMiscSettings">
-    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="3" type="long" />
+    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="4" type="long" />
   </component>
   <component name="CMakePresetLoader">{
   &quot;useNewFormat&quot;: true
@@ -32,34 +32,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="933fc08e-db25-45b0-a07d-1b150986d4ed" name="Changes" comment="Реализована основная логика игры «Морской бой», логика профилей не закончена и логика запуска игры и саттистики не закончена">
-      <change afterPath="$PROJECT_DIR$/Algorithms/Algorithm.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Algorithms/Algorithm.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Algorithms/AlgorithmRegistry.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Algorithms/AlgorithmRegistry.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/TerminalUI.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/TerminalUI.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/common/AlgorithmId.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/common/AlgorithmId.hpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/ConsoleUI.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/ConsoleUI.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/GameSession.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/GameSession.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/GameSession.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/GameSession.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/MatchPlayer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchPlayer.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/MatchPlayer.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchPlayer.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/MatchRequest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchRequest.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/MatchRequest.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchRequest.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/MatchmakingManager.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchmakingManager.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Registration.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Registration.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Registration.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Registration.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Console/ConsoleRenderer.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Console/ConsoleRenderer.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Containers/Container.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Containers/Container.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Containers/Container.tpp" beforeDir="false" afterPath="$PROJECT_DIR$/Containers/Container.tpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Interfaces/IGameOutput.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Interfaces/IGameOutput.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Interfaces/ShotInputDarhan.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Interfaces/ShotInputDarhan.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PlacementTools/PlacementDraft.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/PlacementTools/PlacementDraft.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PlacementTools/PlacementDraft.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/PlacementTools/PlacementDraft.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/ConsoleUI.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/ConsoleUI.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game/Player.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game/Player.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game/TestGameIO.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game/TestGameIO.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Interfaces/IProfileInput.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/PlayerKind.hpp" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
