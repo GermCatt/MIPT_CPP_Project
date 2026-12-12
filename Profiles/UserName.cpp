@@ -10,9 +10,12 @@ UserName::UserName(std::string value)
     throw InvalidArgumentError("Invalid username length");
       }
   for (char c : value_) {
-    if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-          (c >= '0' && c <= '9') || c == '_')) {
-      throw InvalidArgumentError("Invalid username characters");
+    if (!((c >= 'a' && c <= 'z') ||
+          (c >= 'A' && c <= 'Z') ||
+          (c >= '0' && c <= '9') ||
+          c == '_')) {
+      "Invalid username character: " +
+        std::to_string(static_cast<unsigned char>(c));
           }
   }
 }

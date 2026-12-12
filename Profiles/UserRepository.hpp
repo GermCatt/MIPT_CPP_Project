@@ -19,6 +19,7 @@ public:
   bool Contains(UserId id) const override;
   void AddUser(User user) override;
   void UpdateUser(User user) override;
+  bool ContainsName(const UserName& name) const override;
 };
 
 #endif // MIPT_CPP_PROJECT1_USERREPOSITORY_HPP

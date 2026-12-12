@@ -33,3 +33,12 @@ void UserRepository::UpdateUser(User user) {
   auto id = user.GetId();
   storage_->Update(id, std::move(user));
 }
+
+bool UserRepository::ContainsName(const UserName& name) const {
+  for (const auto& user : storage_->GetAll()) {
+    if (user.GetName() == name) {
+      return true;
+    }
+  }
+  return false;
+}

@@ -63,6 +63,7 @@ else()
             Profiles/UserRepository.cpp
             Statistics/Statistics.cpp
             Statistics/StatisticsStorage.cpp
+            Application/Authorization.cpp
     )
 endif()
 

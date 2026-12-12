@@ -13,6 +13,8 @@ constexpr int three_deck = 2;
 constexpr int four_deck = 1;
 constexpr int min_username_length = 3;
 constexpr int max_username_length = 20;
+constexpr char test_password[] = "test_password";
+
 
 static_assert(board_size > 4, "Некорректный размер доски");
 static_assert(single_deck >= 0, "Количества кораблей заданы некорректно");

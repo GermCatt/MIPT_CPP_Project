@@ -1,3 +1,4 @@
+#include <ranges>
 #include <utility>
 #include "common/errors.hpp"
 

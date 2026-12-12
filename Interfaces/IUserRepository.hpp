@@ -15,6 +15,7 @@ public:
   virtual void AddUser(User user) = 0;
   virtual void UpdateUser(User user) = 0;
   virtual ~IUserRepository() = default;
+  virtual bool ContainsName(const UserName& name) const = 0;
 };
 
 #endif // MIPT_CPP_PROJECT1_IUSERREPOSITORY_HPP

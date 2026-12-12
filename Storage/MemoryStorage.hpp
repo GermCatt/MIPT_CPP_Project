@@ -5,11 +5,15 @@
 #ifndef MIPT_CPP_PROJECT1_MEMORYSTORAGE_HPP
 #define MIPT_CPP_PROJECT1_MEMORYSTORAGE_HPP
 
+#include <map>
+#include <vector>
+#include "IStorage.hpp"
+#include "StorageConcepts.hpp"
+
 template <StorageKey Key, StorageValue Value>
 class MemoryStorage final : public IStorage<Key, Value> {
 private:
   std::map<Key, Value> storage_;
-
 public:
   void Insert(const Key& key, Value value) override;
   Value Get(const Key& key) const override;
