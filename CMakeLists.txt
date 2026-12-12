@@ -41,6 +41,21 @@ else()
             Containers/Container.hpp
             common/GameRecord.hpp
             common/GameResult.hpp
+            common/UserId.hpp
+            common/UserId.cpp
+            common/MatchPreference.hpp
+            common/GameResult.cpp
+
+            Application/MatchRequest.hpp
+            Application/MatchRequest.cpp
+            Application/MatchPlayer.hpp
+            Application/MatchPlayer.cpp
+            Application/Match.hpp
+            Application/Match.cpp
+            Application/MatchmakingManager.hpp
+            Application/MatchmakingManager.cpp
+            Application/GameSession.hpp
+            Application/GameSession.cpp
     )
 endif()
 

@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="cpp_project" targetName="app" />
+      <config projectName="cpp_project" targetName="local_train" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+      <configuration PROFILE_NAME="debug" PROFILE_DISPLAY_NAME="Debug (Ninja)" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/debug" />
+      <configuration PROFILE_NAME="release" PROFILE_DISPLAY_NAME="Release (Ninja)" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/release" />
+      <configuration PROFILE_NAME="debug - debug" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/debug" />
+      <configuration PROFILE_NAME="release - release" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/release" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="933fc08e-db25-45b0-a07d-1b150986d4ed" name="Changes" comment="Реализована основная логика игры «Морской бой», логика профилей не закончена и логика запуска игры и саттистики не закончена">
+      <change afterPath="$PROJECT_DIR$/Application/GameSession.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/GameSession.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Match.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Match.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/MatchPlayer.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/MatchPlayer.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/MatchRequests.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/MatchRequests.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/MatchmakingManager.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/MatchmakingManager.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/common/MatchPreference.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/common/UserId.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/common/UserId.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game/TestGameIO.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Game/TestGameIO.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game/TestGameIO.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Game/TestGameIO.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/GameResult.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/common/GameResult.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="README" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Dinaileos&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:GermCatt/MIPT_CPP_Project.git&quot;,
+    &quot;accountId&quot;: &quot;25d88341-ee2c-45a5-a5d0-c4dadefcbc90&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000220652169354" />
+      <entry key="S5" value="1.0196135306146163" />
+      <entry key="S10" value="1.1959154598079444" />
+      <entry key="S30" value="1.9416723109546812" />
+      <entry key="S60" value="2.504222764433308" />
+      <entry key="M2" value="3.0402771319822746" />
+      <entry key="M5" value="4.313518165932591" />
+      <entry key="M10" value="10.198791944933841" />
+      <entry key="M15" value="19.642859670138478" />
+      <entry key="M30" value="63.08738741931356" />
+      <entry key="H1" value="183.67955047829327" />
+      <entry key="H2" value="419.1556337074081" />
+      <entry key="H4" value="803.1691885793898" />
+      <entry key="D1" value="2027.0752902533131" />
+      <entry key="W1" value="2511.203890451057" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="8.834931673430336E-200" />
+      <entry key="S30" value="4.4538378158967635E-67" />
+      <entry key="S60" value="6.673707977890014E-34" />
+      <entry key="M2" value="2.5833858138149434E-17" />
+      <entry key="M5" value="2.3430890962617628E-7" />
+      <entry key="M10" value="5.404442628129291E-4" />
+      <entry key="M15" value="0.008020260737495434" />
+      <entry key="M30" value="0.1627135912460861" />
+      <entry key="H1" value="1.0922317590649224" />
+      <entry key="H2" value="3.453809847413261" />
+      <entry key="H4" value="6.541470400792115" />
+      <entry key="D1" value="11.552448400502945" />
+      <entry key="W1" value="12.781428898084082" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8950250709279725" />
+      <entry key="MS500" value="0.9780634734473393" />
+      <entry key="S2" value="0.9944920780456097" />
+      <entry key="S5" value="1.0173437856678353" />
+      <entry key="S10" value="1.194539384069336" />
+      <entry key="S30" value="1.9408741446073265" />
+      <entry key="S60" value="2.503688558119934" />
+      <entry key="M2" value="3.0398990573524" />
+      <entry key="M5" value="4.312046577626946" />
+      <entry key="M10" value="10.193794686500189" />
+      <entry key="M15" value="19.64182957431313" />
+      <entry key="M30" value="63.23207710768514" />
+      <entry key="H1" value="184.7415045266158" />
+      <entry key="H2" value="422.572278367923" />
+      <entry key="H4" value="809.6727294030867" />
+      <entry key="D1" value="2038.610210085105" />
+      <entry key="W1" value="2523.98216293388" />
+    </decayedShown>
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2026" />
+    <option name="minorVersion" value="3.0.1" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MQSeHSHBuogPxki33F9ADSQXlG" />
+  <component name="ProjectStatusUIService">{
+  &quot;uiKindId&quot;: &quot;Widget&quot;
+}</component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cf.advertisement.text.overridden&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
+  <component name="RunManager" selected="CMake Application.app">
+    <configuration name="app" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="cpp_project" TARGET_NAME="app" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="cpp_project" RUN_TARGET_NAME="app">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="local_train" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="cpp_project" TARGET_NAME="local_train" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="cpp_project" RUN_TARGET_NAME="local_train">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="CMake Application.app" />
+      <item itemvalue="CMake Application.local_train" />
+    </list>
+  </component>
+  <component name="SelectedDebugProfileService">{
+  &quot;profileIdByStamp&quot;: [
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.app&quot;,
+        &quot;cmake&quot;: null
+      },
+      &quot;second&quot;: &quot;dac1ee7d-e1bc-4561-b7cc-8ec2a4143e7d&quot;
+    }
+  ],
+  &quot;modificationCount&quot;: 8
+}</component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="933fc08e-db25-45b0-a07d-1b150986d4ed" name="Changes" comment="" />
+      <created>1795281392738</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795281392738</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="создал интерфейсы для игры дабавил в ccommon game_types и создал класс управляющий ходом игры" />
+    <MESSAGE value="Реализована основная логика игры «Морской бой», логика профилей не закончена и логика запуска игры и саттистики не закончена да я вроде доделал это токль профили остались" />
+    <MESSAGE value="Реализована основная логика игры «Морской бой», логика профилей не закончена и логика запуска игры и саттистики не закончена" />
+    <option name="LAST_COMMIT_MESSAGE" value="Реализована основная логика игры «Морской бой», логика профилей не закончена и логика запуска игры и саттистики не закончена" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/common/Config.hpp</url>
+          <line>5</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/Game/Game.cpp</url>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/Placement/RandomPlacementProvider.cpp</url>
+          <line>11</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
