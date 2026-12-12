@@ -63,12 +63,36 @@ else()
             Statistics/StatisticsStorage.cpp
             Application/Authorization.cpp
             Game/NeuralNetworkInput.cpp
+            common/AlgorithmId.hpp
+            common/AlgorithmId.cpp
+
+            Algorithms/Algorithm.hpp
+            Algorithms/Algorithm.cpp
+            Algorithms/AlgorithmRegistry.hpp
+            Algorithms/AlgorithmRegistry.cpp
+            Application/TerminalUI.hpp
+            Application/TerminalUI.cpp
+            # Console/ConsoleRenderer.cpp
+            # Interfaces/ShotInputDarhan.cpp
+            # Interfaces/OutputDarhan.cpp
+
+            PlacementTools/PlacementDraft.cpp
     )
 endif()
 
-if(NOT TRAIN_NETWORK AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Application/ConsoleUI.cpp")
-    list(APPEND APP_MAIN Application/ConsoleUI.cpp)
+if(NOT TRAIN_NETWORK)
+    include(FetchContent)
+
+    FetchContent_Declare(ftxui
+            GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
+            GIT_TAG v7.0.3
+            GIT_SHALLOW TRUE
+    )
+
+    FetchContent_MakeAvailable(ftxui)
 endif()
+
+
 
 set(COMMON_SOURCES
     Game/board_input.hpp
@@ -106,7 +130,13 @@ add_executable(local_train EXCLUDE_FROM_ALL
     neural_network/training/hard_network_trainer.cpp
     ${HARD_NETWORK} ${COMMON_SOURCES}
 )
-
+if(NOT TRAIN_NETWORK)
+    target_link_libraries(app PRIVATE
+            ftxui::screen
+            ftxui::dom
+            ftxui::component
+    )
+endif()
 foreach(target IN ITEMS app local_train)
     target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     set_target_properties(${target} PROPERTIES

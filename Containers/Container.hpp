@@ -6,6 +6,7 @@
 #include <memory>
 #include <string>
 #include <typeindex>
+#include <vector>
 
 class Container final {
 private:
@@ -43,6 +44,9 @@ public:
   template<typename T>
   std::unique_ptr<T> Create(const std::string& name = "default"
   );
+
+  template<typename T>
+  std::vector<std::string> GetNames() const;
 };
 
 #include "Container.tpp"

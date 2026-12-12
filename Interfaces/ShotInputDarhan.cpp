@@ -1,7 +1,5 @@
 
-#ifndef CPP_PROJECT_ISHOTINPUT_HPP
-#define CPP_PROJECT_ISHOTINPUT_HPP
-
+#include "Console/ConsoleRenderer.hpp"
 #include <iostream>
 
 #ifdef _WIN32
@@ -163,4 +161,3 @@ public:
     }
 };
 
-#endif // CPP_PROJECT_ISHOTINPUT_HPP

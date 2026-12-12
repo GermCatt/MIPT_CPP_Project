@@ -5,11 +5,13 @@
 #include "MatchmakingManager.hpp"
 #include "common/errors.hpp"
 
-Match MatchmakingManager::SubmitRequest(const MatchRequest& request) {
+Match MatchmakingManager::SubmitRequest(
+    const MatchRequest& request
+) {
   switch (request.GetPreference()) {
-    case MatchPreference::Bot:
-      return Match(MatchPlayer(request.GetUserId(), ControlType::Human),
-             MatchPlayer(UserId(0), ControlType::Bot));
+  case MatchPreference::Bot:
+    return Match(MatchPlayer(request.GetUserId(), ControlType::Human, AlgorithmId("human")),
+    MatchPlayer(UserId(0), ControlType::Bot, request.GetAlgorithmId()));
   }
   throw InvalidArgumentError("Неизвестный режим игры");
 }

@@ -3,16 +3,31 @@
 #include "Application/MatchmakingManager.hpp"
 #include "Application/GameSession.hpp"
 #include "Application/Authorization.hpp"
+#include "Application/TerminalUI.hpp"
+#include "Algorithms/AlgorithmRegistry.hpp"
+#include "Game/Game.hpp"
 
-#include <iostream>
+#include <string_view>
 
-#if __has_include("Application/ConsoleUI.hpp")
-#include "Application/ConsoleUI.hpp"
-#endif
-
-int main() {
+int main(int argc, char* argv[]) {
   Container container;
   RegisterComponents(container);
+
+  auto algorithms = container.Create<AlgorithmRegistry>();
+  RegisterAlgorithms(container, *algorithms);
+
+  // Direct game testing
+  if (argc > 1 && std::string_view(argv[1]) == "--test-game") {
+    Game game(
+        container.Create<IGameField>(),
+        container.Create<IGameOutput>(),
+        container.Create<IShotInput>("human"),
+        container.Create<IShotInput>("hard")
+    );
+
+    game.Run();
+    return 0;
+  }
 
   auto users = container.Create<IUserRepository>();
   auto statistics = container.Create<IStatisticsStorage>();
@@ -21,16 +36,15 @@ int main() {
   MatchmakingManager matchmaking;
   GameSession session(container, *statistics);
 
-#if __has_include("Application/ConsoleUI.hpp")
-  ConsoleUI ui(
+  TerminalUI ui(
       matchmaking,
       session,
       authorization,
-      *statistics
+      *statistics,
+      *algorithms
   );
 
   ui.Run();
-#else
-  std::cout << "Application UI is not connected\n";
-#endif
+
+  return 0;
 }

@@ -13,7 +13,7 @@ private:
 public:
     PlacementDraft();
     bool CanPlaceShip(Position pos, int length, bool horizontal) const;
-    bool PlaceShip(Position pos, int length, bool horizontal) const;
+    bool PlaceShip(Position pos, int length, bool horizontal);
     bool RemoveShip(Position pos);
     int GetRemainingShips(int length) const;
     bool IsComplete() const;

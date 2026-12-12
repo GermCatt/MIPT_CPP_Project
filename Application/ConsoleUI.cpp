@@ -30,52 +30,33 @@ void ConsoleUI::ShowMenu() const {
               << "2. My statistics\n"
               << "3. Log out\n";
   }
-
   std::cout << "0. Exit\n"
             << "Select option: ";
 }
 
 void ConsoleUI::Play() {
-  MatchRequest request(
-      current_user_,
-      MatchPreference::Bot
-  );
-
+  MatchRequest request(current_user_, MatchPreference::Bot, AlgorithmId("hard"));
   auto match = matchmaking_.SubmitRequest(request);
   session_.Play(match);
 }
 
 void ConsoleUI::Login() {
   std::string name;
-
   std::cout << "Username: ";
-
   if (!(std::cin >> name)) {
     return;
   }
-
-  current_user_ = authorization_.Login(
-      UserName(name),
-      Config::test_password
-  );
-
+  current_user_ = authorization_.Login(UserName(name), Config::test_password);
   std::cout << "Welcome, " << name << "!\n";
 }
 
 void ConsoleUI::Register() {
   std::string name;
-
   std::cout << "Username: ";
-
   if (!(std::cin >> name)) {
     return;
   }
-
-  current_user_ = authorization_.Register(
-      UserName(name),
-      Config::test_password
-  );
-
+  current_user_ = authorization_.Register(UserName(name), Config::test_password);
   std::cout << "Account created!\n";
 }
 
@@ -85,7 +66,6 @@ void ConsoleUI::Logout() {
 
 void ConsoleUI::ShowStatistics() const {
   auto stats = statistics_.GetStatistics(current_user_);
-
   std::cout << "\n===== STATISTICS =====\n"
             << "Games: " << stats.GetGamesCount() << '\n'
             << "Wins: " << stats.GetWins() << '\n'
@@ -96,14 +76,11 @@ void ConsoleUI::ShowStatistics() const {
 
 void ConsoleUI::Run() {
   std::string choice;
-
   while (true) {
     ShowMenu();
-
     if (!(std::cin >> choice)) {
       return;
     }
-
     try {
       if (choice == "0") {
         return;

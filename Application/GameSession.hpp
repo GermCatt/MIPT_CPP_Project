@@ -17,7 +17,7 @@ class GameSession final {
 private:
   Container& container_;
   IStatisticsStorage& statistics_;
-  std::unique_ptr<IShotInput> CreateInput(ControlType type);
+  std::unique_ptr<IShotInput> CreateInput(const MatchPlayer& player);
   void UpdatePlayerStatistics(const MatchPlayer& player, bool won);
 public:
   GameSession(Container& container, IStatisticsStorage& statistics);

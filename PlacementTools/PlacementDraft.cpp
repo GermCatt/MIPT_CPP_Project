@@ -13,11 +13,11 @@
 PlacementDraft::PlacementDraft()
   : field_(Config::board_size, std::vector<CellType>(Config::board_size, CellType::Empty)) {}
 
-const Field& PlacementDraft::Field() const {
+const Field& PlacementDraft::GetField() const {
   return field_;
 }
 
-void PlacementDraft::Clear() {
+void PlacementDraft::ClearField() {
   for (auto& row : field_) {
     for (auto& cell : row) {
       cell = CellType::Empty;

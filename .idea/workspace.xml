@@ -3,6 +3,9 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="3" type="long" />
+  </component>
   <component name="CMakePresetLoader">{
   &quot;useNewFormat&quot;: true
 }</component>
@@ -29,23 +32,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="933fc08e-db25-45b0-a07d-1b150986d4ed" name="Changes" comment="Реализована основная логика игры «Морской бой», логика профилей не закончена и логика запуска игры и саттистики не закончена">
-      <change afterPath="$PROJECT_DIR$/Application/GameSession.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/GameSession.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Match.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Match.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/MatchPlayer.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/MatchPlayer.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/MatchRequests.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/MatchRequests.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/MatchmakingManager.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/MatchmakingManager.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/common/MatchPreference.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/common/UserId.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/common/UserId.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Algorithms/Algorithm.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Algorithms/Algorithm.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Algorithms/AlgorithmRegistry.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Algorithms/AlgorithmRegistry.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/TerminalUI.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/TerminalUI.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/common/AlgorithmId.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/common/AlgorithmId.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/ConsoleUI.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/ConsoleUI.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/GameSession.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/GameSession.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/GameSession.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/GameSession.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/MatchPlayer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchPlayer.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/MatchPlayer.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchPlayer.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/MatchRequest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchRequest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/MatchRequest.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchRequest.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/MatchmakingManager.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/MatchmakingManager.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Registration.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Registration.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Registration.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Registration.hpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game/TestGameIO.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Game/TestGameIO.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game/TestGameIO.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Game/TestGameIO.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/common/GameResult.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/common/GameResult.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Console/ConsoleRenderer.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Console/ConsoleRenderer.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Containers/Container.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Containers/Container.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Containers/Container.tpp" beforeDir="false" afterPath="$PROJECT_DIR$/Containers/Container.tpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Interfaces/IGameOutput.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/Interfaces/IGameOutput.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Interfaces/ShotInputDarhan.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Interfaces/ShotInputDarhan.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PlacementTools/PlacementDraft.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/PlacementTools/PlacementDraft.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PlacementTools/PlacementDraft.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/PlacementTools/PlacementDraft.hpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -80,59 +93,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000220652169354" />
-      <entry key="S5" value="1.0196135306146163" />
-      <entry key="S10" value="1.1959154598079444" />
-      <entry key="S30" value="1.9416723109546812" />
-      <entry key="S60" value="2.504222764433308" />
-      <entry key="M2" value="3.0402771319822746" />
-      <entry key="M5" value="4.313518165932591" />
-      <entry key="M10" value="10.198791944933841" />
-      <entry key="M15" value="19.642859670138478" />
-      <entry key="M30" value="63.08738741931356" />
-      <entry key="H1" value="183.67955047829327" />
-      <entry key="H2" value="419.1556337074081" />
-      <entry key="H4" value="803.1691885793898" />
-      <entry key="D1" value="2027.0752902533131" />
-      <entry key="W1" value="2511.203890451057" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0000000000252631" />
+      <entry key="M5" value="1.0000577146644438" />
+      <entry key="M10" value="1.0083149380802143" />
+      <entry key="M15" value="1.062876139966291" />
+      <entry key="M30" value="2.2205782233863447" />
+      <entry key="H1" value="10.400001333008925" />
+      <entry key="H2" value="57.69933459761645" />
+      <entry key="H4" value="266.93602831151054" />
+      <entry key="D1" value="1730.3495384751056" />
+      <entry key="W1" value="2557.283505497873" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="8.834931673430336E-200" />
-      <entry key="S30" value="4.4538378158967635E-67" />
-      <entry key="S60" value="6.673707977890014E-34" />
-      <entry key="M2" value="2.5833858138149434E-17" />
-      <entry key="M5" value="2.3430890962617628E-7" />
-      <entry key="M10" value="5.404442628129291E-4" />
-      <entry key="M15" value="0.008020260737495434" />
-      <entry key="M30" value="0.1627135912460861" />
-      <entry key="H1" value="1.0922317590649224" />
-      <entry key="H2" value="3.453809847413261" />
-      <entry key="H4" value="6.541470400792115" />
-      <entry key="D1" value="11.552448400502945" />
-      <entry key="W1" value="12.781428898084082" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="1.2863844248111044E-174" />
+      <entry key="M2" value="1.13420369377842E-87" />
+      <entry key="M5" value="1.68573583009106E-35" />
+      <entry key="M10" value="4.584070289722871E-18" />
+      <entry key="M15" value="3.3357133696460433E-12" />
+      <entry key="M30" value="3.3183634377521175E-6" />
+      <entry key="H1" value="0.004932474628543532" />
+      <entry key="H2" value="0.23209909828211486" />
+      <entry key="H4" value="1.6957541770297413" />
+      <entry key="D1" value="9.224764543756331" />
+      <entry key="W1" value="12.377119594546324" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8950250709279725" />
-      <entry key="MS500" value="0.9780634734473393" />
-      <entry key="S2" value="0.9944920780456097" />
-      <entry key="S5" value="1.0173437856678353" />
-      <entry key="S10" value="1.194539384069336" />
-      <entry key="S30" value="1.9408741446073265" />
-      <entry key="S60" value="2.503688558119934" />
-      <entry key="M2" value="3.0398990573524" />
-      <entry key="M5" value="4.312046577626946" />
-      <entry key="M10" value="10.193794686500189" />
-      <entry key="M15" value="19.64182957431313" />
-      <entry key="M30" value="63.23207710768514" />
-      <entry key="H1" value="184.7415045266158" />
-      <entry key="H2" value="422.572278367923" />
-      <entry key="H4" value="809.6727294030867" />
-      <entry key="D1" value="2038.610210085105" />
-      <entry key="W1" value="2523.98216293388" />
+      <entry key="MS100" value="0.0010466537720080988" />
+      <entry key="MS500" value="0.2534898699475073" />
+      <entry key="S2" value="0.7095616781001912" />
+      <entry key="S5" value="0.8717582395370622" />
+      <entry key="S10" value="0.9336799449153131" />
+      <entry key="S30" value="0.9773857664108053" />
+      <entry key="S60" value="0.9886282245671552" />
+      <entry key="M2" value="0.9942978550803372" />
+      <entry key="M5" value="0.9977729273155957" />
+      <entry key="M10" value="1.0071708112802427" />
+      <entry key="M15" value="1.0621090296880997" />
+      <entry key="M30" value="2.2201407692083186" />
+      <entry key="H1" value="10.404309468694105" />
+      <entry key="H2" value="57.92829774418703" />
+      <entry key="H4" value="268.6213636141838" />
+      <entry key="D1" value="1739.5601361501433" />
+      <entry key="W1" value="2569.6575417006147" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -180,6 +193,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Statistics" />
       <recent name="$PROJECT_DIR$" />
     </key>
   </component>
@@ -250,11 +264,6 @@
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
-          <url>file://$PROJECT_DIR$/common/Config.hpp</url>
-          <line>5</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
           <url>file://$PROJECT_DIR$/Game/Game.cpp</url>
           <option name="timeStamp" value="4" />

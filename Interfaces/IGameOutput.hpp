@@ -1,6 +1,3 @@
-//
-// Created by Леонид Наумов on 22.11.2026.
-//
 
 #ifndef CPP_PROJECT_IGAMEOUTPUT_HPP
 #define CPP_PROJECT_IGAMEOUTPUT_HPP

@@ -3,7 +3,7 @@
 
 #include <optional>
 #include <string>
-
+#include "ConsoleTerminal.hpp"
 #include "common/Field.hpp"
 #include "common/game_types.hpp"
 #include "common/player_view.hpp"

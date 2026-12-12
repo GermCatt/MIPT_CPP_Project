@@ -7,22 +7,12 @@
 GameSession::GameSession(Container& container, IStatisticsStorage& statistics)
     : container_(container), statistics_(statistics) {}
 
-std::unique_ptr<IShotInput> GameSession::CreateInput(ControlType type) {
-  switch (type) {
-  case ControlType::Human:
-    return container_.Create<IShotInput>("human");
-  case ControlType::Bot:
-    return container_.Create<IShotInput>("bot");
-  }
-  throw InvalidArgumentError("Неизвестный тип игрока");
+std::unique_ptr<IShotInput> GameSession::CreateInput(const MatchPlayer& player) {
+  return container_.Create<IShotInput>(player.GetAlgorithmId().GetId());
 }
 
 GameResult GameSession::Play(const Match& match) {
-  Game game(container_.Create<IGameField>(),
-      container_.Create<IGameOutput>(),
-      CreateInput(match.GetFirst().GetControlType()),
-      CreateInput(match.GetSecond().GetControlType())
-  );
+  Game game(container_.Create<IGameField>(),container_.Create<IGameOutput>(),CreateInput(match.GetFirst()),CreateInput(match.GetSecond()));
   auto result = game.Run();
   UpdatePlayerStatistics(match.GetFirst(),result.GetWinner() == PlayerId::first);
   UpdatePlayerStatistics(match.GetSecond(),result.GetWinner() == PlayerId::second);

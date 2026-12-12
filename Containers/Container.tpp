@@ -59,3 +59,19 @@ std::unique_ptr<T> Container::Create(const std::string& name) {
   }
   return result;
 }
+
+template<typename T>
+std::vector<std::string> Container::GetNames() const {
+  auto it = factories_.find(typeid(FactoryStorage<T>));
+  if (it == factories_.end()) {
+    return {};
+  }
+  const auto& storage = static_cast<const FactoryStorage<T>&>(*it->second);
+  std::vector<std::string> names;
+  names.reserve(storage.factories_.size());
+  for (const auto& entry : storage.factories_) {
+    names.push_back(entry.first);
+  }
+  std::sort(names.begin(), names.end());
+  return names;
+}
